@@ -18,7 +18,7 @@ namespace Models
             this.FirstName = FormatString(FirstName);
             this.LastName = FormatString(LastName);
             this.Alias = Alias;
-            this.BattleShip = new Spaceship("ViperMKII", 10, 15);
+            this.BattleShip = new ViperMKII();
         }
 
         private static string FormatString(string stringToFormat)
