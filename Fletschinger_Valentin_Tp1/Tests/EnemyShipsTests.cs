@@ -1,16 +1,10 @@
 using Models.SpaceShips;
-using SpaceInvadersArmory;
 
 namespace Fletschinger_Valentin_Tp1.Tests
 {
     // Comportements spécifiques de chaque vaisseau
     public class EnemyShipsTests
     {
-        public EnemyShipsTests()
-        {
-            Spaceship.Armory = new Armory();
-        }
-
         [Fact]
         public void Dart_ShootsDirectWeaponEveryRound()
         {

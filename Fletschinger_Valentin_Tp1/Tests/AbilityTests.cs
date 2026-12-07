@@ -1,16 +1,10 @@
 using Models.SpaceShips;
-using SpaceInvadersArmory;
 
 namespace Fletschinger_Valentin_Tp1.Tests
 {
     // Aptitudes spéciales (interface IAbility) : F-18 et Tardis
     public class AbilityTests
     {
-        public AbilityTests()
-        {
-            Spaceship.Armory = new Armory();
-        }
-
         // Exemple du sujet : joueur en position 1, le F-18 explose en position 0 ou 2
         [Theory]
         [InlineData(0)]

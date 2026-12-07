@@ -7,10 +7,10 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
-  <!-- Les tests unitaires sont un projet séparé : on ne les compile pas dans le jeu -->
+  <!-- Les tests unitaires sont des projets séparés : on ne les compile pas dans le jeu -->
   <ItemGroup>
-    <Compile Remove="Tests\**" />
-    <None Remove="Tests\**" />
+    <Compile Remove="Tests\**;MSTests\**" />
+    <None Remove="Tests\**;MSTests\**" />
   </ItemGroup>
 
 </Project>

@@ -6,12 +6,6 @@ namespace Fletschinger_Valentin_Tp1.Tests
     // Comportement commun à tous les vaisseaux (classe Spaceship), testé à travers des classes filles.
     public class SpaceshipTests
     {
-        public SpaceshipTests()
-        {
-            // Les vaisseaux s'équipent depuis l'armurerie dans leur constructeur
-            Spaceship.Armory = new Armory();
-        }
-
         [Fact]
         public void TakeDamages_ShieldAbsorbsFirst()
         {

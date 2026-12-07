@@ -4,11 +4,8 @@ namespace Models.SpaceShips
 {
     public abstract class Spaceship : ISpaceship
     {
-        // Choix pour le 11.a : l'armurerie est un membre static de Spaceship.
-        // Il n'existe qu'une seule armurerie dans le jeu, partagée par tous les vaisseaux :
-        // un membre static correspond exactement à cette idée.
-        // Seuls les vaisseaux ont besoin de la lire : le get est protected, seul le set est public.
-        public static Armory? Armory { protected get; set; }
+        // Depuis le TP3, l'armurerie est un singleton (Armory.Instance) : le membre static
+        // Spaceship.Armory du TP1 (11.a), qu'il fallait initialiser avec un new Armory(), a été retiré.
 
         private readonly List<Weapon> weapons = new List<Weapon>();
 
@@ -58,7 +55,7 @@ namespace Models.SpaceShips
 
         public void AddWeapon(Weapon weapon)
         {
-            if (Armory != null && !Armory.Contains(weapon))
+            if (!Armory.Instance.Contains(weapon))
             {
                 throw new ArmoryException($"L'arme {weapon.Name} ne fait pas partie de l'armurerie !");
             }
@@ -73,9 +70,10 @@ namespace Models.SpaceShips
 
         // Équipe le vaisseau avec une COPIE de l'arme de l'armurerie : chaque vaisseau
         // a ainsi son propre compteur de rechargement (pas de référence partagée).
-        protected void AddWeaponFromArmory(string weaponName)
+        // public : utilisée aussi par le menu de gestion du vaisseau.
+        public void AddWeaponFromArmory(string weaponName)
         {
-            Weapon? model = Armory?.Weapons.FirstOrDefault(weapon => weapon.Name == weaponName);
+            Weapon? model = Armory.Instance.Find(weaponName);
             if (model == null)
             {
                 throw new ArmoryException($"L'arme {weaponName} n'existe pas dans l'armurerie !");
@@ -168,6 +166,13 @@ namespace Models.SpaceShips
         protected virtual bool IgnoresReloadOf(Weapon weapon)
         {
             return false;
+        }
+
+        // Remet le vaisseau à neuf avant une nouvelle partie : structure et bouclier au maximum.
+        public void Restore()
+        {
+            CurrentStructure = MaxStructure;
+            CurrentShield = MaxShield;
         }
 
         // Détruit immédiatement le vaisseau (utilisé par le F-18 quand il explose).

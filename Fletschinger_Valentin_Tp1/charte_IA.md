@@ -2,7 +2,7 @@
 
 ## Outil utilisé
 
-**Claude Code** (assistant de programmation d'Anthropic), pour les deux TP.
+**Claude Code** (assistant de programmation d'Anthropic), pour les trois TP.
 
 ---
 
@@ -79,3 +79,31 @@ L'IA a également relu et corrigé le code que j'avais écrit pour la partie 1 :
 ### Relecture
 
 J'ai relu l'ensemble du code produit par l'IA afin de comprendre son fonctionnement : l'héritage et la redéfinition (`virtual` / `override`, `base(...)`), l'utilisation de l'interface `IAbility` avec `is`, le déroulement d'un tour de jeu et le principe des tests avec un `Random` à graine fixe. Je suis capable d'expliquer chaque partie du code rendu.
+
+---
+
+## TP3 (S01E03 – « Fichiers, lambdas et tests »)
+
+### Ce qui a été développé par l'IA
+
+Le TP3 a été implémenté par **Claude Code**, à partir du sujet et du chapitre 3 du cours (expressions régulières, attributs, tests unitaires, singleton) :
+
+- **partie 1** : classe `WeaponImporter` (lecture du fichier, fréquence des mots dans un `Dictionary`, longueur minimale et liste noire configurables, création des armes, `FileNotFoundException` interceptée), méthode d'extension de normalisation avec `Regex.Replace` (dossier `Extends`), `Armory` transformée en singleton (`Lazy<T>`, constructeur privé), fonctions des 5 meilleures armes avec des lambdas, et projet de tests MSTest (dossier `MSTests`) ;
+- **partie 2** : menus de navigation (joueurs, vaisseau, armurerie, lancement d'une partie avec le joueur courant), `Main(string[] args)` qui importe le fichier passé en argument, saisies sécurisées avec `int.TryParse`, et réponse à la question sur la suppression du joueur courant (en commentaire) ;
+- **partie 3** : ajout, modification et suppression d'une arme de l'armurerie, réponse à la question sur l'effet sur les vaisseaux équipés (en commentaire), et méthode d'extension générique `Top<T>`.
+
+Point à noter : la méthode d'extension s'appelle `NormalizeText` et non `Normalize`, car `string` possède déjà une méthode `Normalize()` qui serait appelée à la place de la méthode d'extension (explication en commentaire dans le code).
+
+### Corrections demandées
+
+La première version produite par l'IA contenait des éléments que le sujet ne demandait pas. Je lui ai demandé de les corriger pour respecter le sujet :
+
+- une classe `Battle` séparée : la boucle de jeu est revenue dans `SpaceInvaders` ;
+- un fichier `AssemblyInfo.cs` (attribut `InternalsVisibleTo`) : la méthode `Armory.Clear()` utilisée par les tests est simplement publique ;
+- un dossier `UI` (classes `Menu` et `ConsoleInput`) : les saisies et l'affichage des menus sont des méthodes privées de `SpaceInvaders` ;
+- un fichier texte d'exemple et un fichier `launchSettings.json` ;
+- des validations et des comportements « bonus » (contrôles des paramètres dans `Weapon`, `WeaponImporter` et `Top<T>`, choix automatique du joueur courant, import de plusieurs fichiers au lancement...).
+
+### Compréhension
+
+Je comprends le code implémenté pour ce TP.
